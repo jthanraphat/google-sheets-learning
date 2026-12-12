@@ -1,0 +1,52 @@
+@import "tailwindcss";
+
+@theme {
+  --color-sheets-green: #188038;
+  --color-sheets-green-dark: #137333;
+  --color-sheets-green-light: #E6F4EA;
+  --color-sheets-green-border: #CEEAD6;
+  --font-sans: "Noto Sans Thai", "Sarabun", system-ui, -apple-system, sans-serif;
+}
+
+@layer base {
+  body {
+    font-family: "Noto Sans Thai", "Sarabun", system-ui, -apple-system, sans-serif;
+    background-color: #F8F9FA;
+    color: #1E293B;
+  }
+}
+
+/* Custom subtle scrollbars for spreadsheet sandboxes */
+.sheet-scroll::-webkit-scrollbar {
+  height: 8px;
+  width: 8px;
+}
+
+.sheet-scroll::-webkit-scrollbar-track {
+  background: #F1F5F9;
+  border-radius: 999px;
+}
+
+.sheet-scroll::-webkit-scrollbar-thumb {
+  background: #CBD5E1;
+  border-radius: 999px;
+}
+
+.sheet-scroll::-webkit-scrollbar-thumb:hover {
+  background: #94A3B8;
+}
+
+@keyframes popIn {
+  0% {
+    opacity: 0;
+    transform: translateY(8px) scale(0.97);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+.animate-pop-in {
+  animation: popIn 0.25s ease-out forwards;
+}
