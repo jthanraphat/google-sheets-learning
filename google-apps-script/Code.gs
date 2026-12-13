@@ -96,7 +96,11 @@ function doPost(e) {
     var studentId = data.studentId ? String(data.studentId).trim() : '';
     var fullName = data.fullName ? String(data.fullName).trim() : '';
     var classLevel = data.classLevel ? String(data.classLevel).trim() : '';
-    var major = data.major ? String(data.major).trim() : '';
+    var major = data.major
+      ? String(data.major).trim()
+      : data.department
+      ? String(data.department).trim()
+      : '';
     var completedUnits = data.completedUnits ? String(data.completedUnits) : '';
     var postTestScore = data.postTestScore ? String(data.postTestScore) : '';
     var percentage =

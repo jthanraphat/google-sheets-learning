@@ -29,12 +29,15 @@ export function buildSubmissionPayload({ profile, stats, score, total }) {
 
   const percentage = Math.round((score / total) * 1000) / 10; // e.g., 86.7
 
+  const departmentName = (profile.department || profile.major || '').trim();
+
   return {
     timestamp: formatThaiTimestamp(),
     studentId: profile.studentId.trim(),
     fullName: profile.fullName.trim(),
-    classLevel: profile.classLevel.trim(),
-    major: profile.major.trim(),
+    classLevel: (profile.classLevel || 'ปวช.1').trim(),
+    major: departmentName,
+    department: departmentName,
     completedUnits: completedUnitsSummary,
     postTestScore: `${score}/${total}`,
     percentage,

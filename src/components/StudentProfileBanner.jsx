@@ -1,10 +1,12 @@
-import { UserCheck, UserPlus, Pencil, GraduationCap } from 'lucide-react';
+import { UserCheck, UserPlus, Pencil, Building2, GraduationCap } from 'lucide-react';
 
 export default function StudentProfileBanner({
   profile,
   isProfileComplete,
   onOpenModal,
 }) {
+  const departmentName = (profile.department || profile.major || '').trim();
+
   if (!isProfileComplete) {
     return (
       <div
@@ -17,10 +19,10 @@ export default function StudentProfileBanner({
           </div>
           <div>
             <div className="text-sm font-bold text-amber-950">
-              ลงทะเบียนข้อมูลผู้เรียนก่อนเริ่มเรียน
+              ลงทะเบียนผู้เรียนก่อนเริ่มเรียน (ค้นหาด้วยรหัสนักศึกษา 11 หลัก)
             </div>
             <p className="text-xs text-amber-800">
-              กรอกรหัสนักศึกษา ชื่อ-นามสกุล ระดับชั้น และสาขาวิชาเพียงครั้งเดียว เพื่อใช้ส่งผลคะแนน Post-Test ให้ครูผู้สอน
+              พิมพ์รหัสนักศึกษา 11 หลักเพื่อยืนยันชื่อและแผนกวิชาอัตโนมัติ ใช้บันทึกความคืบหน้าและส่งคะแนน Post-Test ให้ครูผู้สอน
             </p>
           </div>
         </div>
@@ -31,7 +33,7 @@ export default function StudentProfileBanner({
           className="inline-flex w-full shrink-0 items-center justify-center gap-2 rounded-xl bg-[#188038] px-4 py-2.5 text-xs font-bold text-white shadow-xs transition-colors hover:bg-[#137333] sm:w-auto sm:text-sm"
         >
           <UserPlus className="h-4 w-4" />
-          กรอกข้อมูลผู้เรียน
+          ลงทะเบียนด้วยรหัสนักศึกษา
         </button>
       </div>
     );
@@ -54,12 +56,22 @@ export default function StudentProfileBanner({
             <span className="rounded-md bg-[#E6F4EA] px-2 py-0.5 font-mono text-xs font-bold text-[#137333]">
               {profile.studentId}
             </span>
+            {profile.registrationMode === 'auto' && (
+              <span className="rounded-full bg-[#188038] px-2 py-0.5 text-[10px] font-bold text-white">
+                ยืนยันรายชื่อแล้ว ✓
+              </span>
+            )}
           </div>
           <div className="mt-0.5 flex flex-wrap items-center gap-1.5 text-xs text-slate-600">
-            <GraduationCap className="h-3.5 w-3.5 text-[#188038]" />
-            <span>{profile.classLevel}</span>
-            <span className="text-slate-300">•</span>
-            <span>สาขาวิชา{profile.major}</span>
+            <Building2 className="h-3.5 w-3.5 text-[#188038]" />
+            <span>แผนกวิชา{departmentName}</span>
+            {profile.classLevel && (
+              <>
+                <span className="text-slate-300">•</span>
+                <GraduationCap className="h-3.5 w-3.5 text-slate-400" />
+                <span>{profile.classLevel}</span>
+              </>
+            )}
           </div>
         </div>
       </div>
@@ -71,7 +83,7 @@ export default function StudentProfileBanner({
         className="inline-flex shrink-0 items-center gap-1.5 rounded-xl border border-slate-200 bg-slate-50 px-3.5 py-2 text-xs font-semibold text-slate-700 transition-colors hover:bg-slate-100"
       >
         <Pencil className="h-3.5 w-3.5" />
-        แก้ไขข้อมูลผู้เรียน
+        เปลี่ยนผู้เรียน / แก้ไข
       </button>
     </div>
   );

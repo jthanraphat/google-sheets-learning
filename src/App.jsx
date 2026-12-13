@@ -25,8 +25,10 @@ function loadInitialPostTestSummary() {
 }
 
 export default function App() {
+  const { profile, isProfileComplete, saveProfile } = useStudentProfile();
+
   const [activePage, setActivePage] = useState('home');
-  const [profileModalOpen, setProfileModalOpen] = useState(false);
+  const [profileModalOpen, setProfileModalOpen] = useState(() => !isProfileComplete);
   const [profileModalNotice, setProfileModalNotice] = useState('');
   const [pendingSubmitAfterProfile, setPendingSubmitAfterProfile] = useState(false);
   const [postTestSummary, setPostTestSummary] = useState(loadInitialPostTestSummary);
@@ -38,8 +40,6 @@ export default function App() {
     resetAllProgress,
     stats,
   } = useProgress();
-
-  const { profile, isProfileComplete, saveProfile } = useStudentProfile();
 
   const handleNavigate = (pageId) => {
     setActivePage(pageId);
@@ -54,7 +54,7 @@ export default function App() {
 
   const handleRequireProfileForSubmit = () => {
     setProfileModalNotice(
-      'กรุณากรอกข้อมูลผู้เรียนให้ครบทั้ง 4 ช่องก่อน ระบบจะส่งผลการเรียนเข้า Google Sheets ของครูผู้สอนให้ทันทีหลังจากบันทึกครับ'
+      'กรุณายืนยันรหัสนักศึกษา (11 หลัก) ก่อน ระบบจะส่งผลการเรียนเข้า Google Sheets ของครูผู้สอนให้ทันทีหลังจากกดยืนยันครับ'
     );
     setPendingSubmitAfterProfile(true);
     setProfileModalOpen(true);
@@ -186,7 +186,7 @@ export default function App() {
         initialProfile={profile}
         noticeMessage={profileModalNotice}
         submitButtonLabel={
-          pendingSubmitAfterProfile ? 'บันทึกข้อมูลและส่งผลการเรียนเลย' : ''
+          pendingSubmitAfterProfile ? 'ยืนยันข้อมูลและส่งผลการเรียนเลย' : ''
         }
         onSave={handleSaveProfile}
         onClose={handleCloseProfileModal}

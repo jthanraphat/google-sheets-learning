@@ -4,6 +4,9 @@ node_modules/
 # Build output
 dist/
 
+# Raw source spreadsheets (keep private/local)
+AllStd.xlsx
+
 # Logs
 *.log
 npm-debug.log*
